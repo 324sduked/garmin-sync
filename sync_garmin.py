@@ -2,8 +2,9 @@ import os
 import json
 import datetime
 from garminconnect import Garmin
-from google.oauth2 import service_account
-from googleapiclient.discovery import build
+from google.oauth2.credentials import Credentials
+from google.auth.transport.requests import Request
+from googleapiclient.discovery import buildfrom googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
 DAYS_BACK = 14
