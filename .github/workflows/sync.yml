@@ -1,0 +1,28 @@
+name: Sync Garmin to Google Drive
+
+on:
+  schedule:
+    - cron: '30 6 * * *' # 06:30 UTC (07:30 zimą / 08:30 latem w Polsce)
+  workflow_dispatch:     # Pozwala odpalić ręcznie przyciskiem "Run workflow" w aplikacji GitHub na iPhonie
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install garminconnect google-api-python-client google-auth
+
+      - name: Run sync script
+        env:
+          GARMIN_EMAIL: ${{ secrets.GARMIN_EMAIL }}
+          GARMIN_PASSWORD: ${{ secrets.GARMIN_PASSWORD }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+          GCP_SERVICE_ACCOUNT_JSON: ${{ secrets.GCP_SERVICE_ACCOUNT_JSON }}
+        run: python sync_garmin.py
